@@ -13,9 +13,9 @@ import io.jsonwebtoken.security.Keys;
 @Service
 public class JWTService {
 
-    private static final String SECRET = "your-very-secret-key-your-very-secret-key"; // >=32 chars
+    private static final String SECRET = "your-very-secret-key-your-very-secret-key"; 
     private final Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
-    private static final long EXPIRATION_TIME = 1000 * 60 * 60; // 1 hour
+    private static final long EXPIRATION_TIME = 1000 * 60 * 60;
 
     public String generateToken(UserDetails userDetails) {
         return Jwts.builder()

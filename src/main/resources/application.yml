@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: employee
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=employee;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: Imaginnovate@123
+    
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+

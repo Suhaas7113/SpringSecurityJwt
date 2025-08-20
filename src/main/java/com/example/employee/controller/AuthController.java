@@ -2,6 +2,7 @@ package com.example.employee.controller;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -43,9 +44,9 @@ public class AuthController {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword())
         );
-        var users = usersRepository.findByUsername(user.getUsername()).orElseThrow();
+        Users users = usersRepository.findByUsername(user.getUsername()).orElseThrow();
         return jwtService.generateToken(
-                org.springframework.security.core.userdetails.User.builder()
+                    User.builder()
                         .username(user.getUsername())
                         .password(user.getPassword())
                         .build()
