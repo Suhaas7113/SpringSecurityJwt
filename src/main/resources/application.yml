@@ -13,9 +13,3 @@ spring:
     properties:
       hibernate:
         format_sql: true
-
-security:
-  oauth2:
-    resourceserver:
-      jwt:
-        secret: your-very-secret-key-your-very-secret-key
