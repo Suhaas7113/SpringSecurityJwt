@@ -1,8 +1,5 @@
 package com.example.employee.controller;
 
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,19 +14,15 @@ import com.example.employee.service.JWTService;
 @RequestMapping("/auth")
 public class AuthController {
 
-    private final AuthenticationManager authenticationManager;
-    private final JWTService jwtService;
     private final UsersRepository usersRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JWTService jwtService;
 
-    public AuthController(AuthenticationManager authenticationManager,
-                          JWTService jwtService,
-                          UsersRepository usersRepository,
-                          PasswordEncoder passwordEncoder) {
-        this.authenticationManager = authenticationManager;
-        this.jwtService = jwtService;
+    public AuthController(UsersRepository usersRepository,
+                          PasswordEncoder passwordEncoder,JWTService jwtService) {
         this.usersRepository = usersRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("/register")
@@ -41,15 +34,13 @@ public class AuthController {
 
     @PostMapping("/login")
     public String login(@RequestBody Users user) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword())
-        );
-        Users users = usersRepository.findByUsername(user.getUsername()).orElseThrow();
-        return jwtService.generateToken(
-                    User.builder()
-                        .username(user.getUsername())
-                        .password(user.getPassword())
-                        .build()
-        );
+        Users dbUser = usersRepository.findByUsername(user.getUsername())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (passwordEncoder.matches(user.getPassword(), dbUser.getPassword())) {
+            return jwtService.generateToken(user.getUsername());
+        } else {
+            throw new RuntimeException("Invalid credentials");
+        }
     }
 }
